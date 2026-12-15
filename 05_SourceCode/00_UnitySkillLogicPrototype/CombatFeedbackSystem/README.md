@@ -1,5 +1,7 @@
 # Combat Feedback System
 
+> **제작 범위:** 이 코드는 인터넷 강의와 AI 에이전트의 코드 생성·수정 도움을 받은 개인 Unity 학습 프로토타입의 일부입니다. 지원자가 코드를 프로젝트에 적용하고 Unity에서 동작을 직접 검증했습니다.
+
 Enemy의 체력·사망 상태와 Health Bar, Skill Cooldown UI, 범위 Indicator를 연결하는 전투 피드백 시스템입니다.
 
 전투 상태를 UI에서 직접 수정하지 않고 이벤트와 Presenter를 통해 상태와 화면 표현의 책임을 분리했습니다.

@@ -1,16 +1,10 @@
-# Unity Skill Logic Prototype — Architecture & Feature Verification
+# Unity Skill Logic Prototype — 구조와 기능 검증
 
-> **Project:** Unity Skill Logic Prototype  
-> **Role:** Solo Developer / System Designer  
-> **Contribution:** 스킬 시스템 요구사항 정의, 구조 설계, 구현·수정 및 기능 검증
+## 1. 개발 목표
 
-## 1. 문서 목적
+스킬 설정 데이터와 플레이 중 상태를 분리하고, Normal·DoT·Area 스킬이 공통 실행 흐름을 따르면서 실패 조건에서도 상태를 일관되게 유지하는지 살펴본 개인 프로토타입입니다.
 
-본 문서는 일반적인 전투 스킬 명세를 Unity C# 실행 구조로 변환한 과정과 기능 검증 결과를 정리합니다.
-
-완성형 전투 시스템을 제작하기보다 다음 질문을 작은 프로토타입에서 확인하는 데 목적을 두었습니다.
-
-> 스킬 설정 데이터와 플레이 중 상태를 분리하고, 서로 다른 스킬 규칙을 공통 실행 흐름 안에서 처리하면서 실패 조건에서도 상태 일관성을 유지할 수 있는가?
+인터넷 강의로 전투 스킬의 구조를 학습했습니다. 기대 동작과 오류를 AI 에이전트에 설명해 코드 생성·수정 도움을 받았고, 결과를 Unity에 적용해 직접 검증했습니다. [AI 협업과 기능 검증](../docs/AI_ASSISTED_DEVELOPMENT.md)
 
 ---
 
@@ -166,6 +160,8 @@ Player-centered Area Activation
 ---
 
 ## 6. 기능 검증
+
+아래 검증표는 AI 에이전트의 QA 목록 초안 작성 도움을 받아 구성했고, 실제 Unity 실행과 오류 확인은 직접 수행했습니다.
 
 | 검증 시나리오 | 기대 동작 |
 | --- | --- |

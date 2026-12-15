@@ -1,12 +1,12 @@
-# Source Code Index
+# 소스코드 인덱스
 
-본 문서는 면접관과 코드 리뷰어가 핵심 구현을 빠르게 확인할 수 있도록 소스코드의 권장 열람 순서와 확인 지점을 정리합니다.
+각 프로젝트의 핵심 구현을 검토할 수 있도록 주요 클래스와 코드 열람 순서를 정리했습니다.
 
 ## 공통 안내
 
-- `00_UnitySkillLogicPrototype`은 지원자가 단독으로 설계·구현한 개인 기술 프로토타입입니다.
+- `00_UnitySkillLogicPrototype`은 AI 에이전트의 도움을 받아 코드를 생성·수정한 개인 학습 프로젝트입니다. 지원자가 코드를 적용하고 Unity에서 직접 검증했습니다. [AI 협업과 기능 검증](./docs/AI_ASSISTED_DEVELOPMENT.md)
 - 공동개발 프로젝트 폴더에는 지원자가 직접 작성하거나 직접 수정한 코드만 선별했습니다.
-- 전체 Unity 프로젝트가 아니므로 일부 Scene, Prefab, Manager, CSV 및 외부 라이브러리에 의존합니다.
+- 선별한 코드는 원본 프로젝트의 일부 Scene, Prefab, Manager, CSV 및 외부 라이브러리에 의존합니다.
 - 각 폴더의 README에서 원본 프로젝트 의존성, 생략 범위와 핵심 설계 의도를 확인할 수 있습니다.
 
 ---
@@ -15,15 +15,15 @@
 
 | 우선순위 | 시스템 | 주요 파일 | 확인할 내용 |
 | --- | --- | --- | --- |
-| 1 | Skill Data / Runtime | `SOSkill.cs`, `SkillRuntime.cs` | 정적 설정 데이터와 슬롯별 플레이 상태 분리 |
-| 2 | Skill Activation Pipeline | `PlayerSkillController.cs`, `SkillExecutor.cs` | 사용 가능 상태 검사, 실행 결과 반환, 성공 시 쿨타임 적용 |
-| 3 | Target / Status Handling | `SkillExecutor.cs`, `DotStatusEffect.cs`, `EnemyHealth.cs` | 대상 탐색, 사거리 검증, DoT, 사망 대상 필터링, 중복 피해 방지 |
-| 4 | Combat Feedback Integration | Presenter 및 UI 파일 | 전투 상태와 UI 표현 책임 분리, Runtime 기반 쿨타임 표시 |
-| 5 | ActionPoint State Flow | `ActionPointManager.cs`, Room별 클래스 | 공통 상태 흐름과 콘텐츠별 예외 분리 |
-| 6 | SFX Channel Policy | `SoundPlayer.cs` | Low/High 채널 범위, Round-robin, Voice Stealing |
-| 7 | Puzzle Validation | `SewingBoxBead.cs`, `SewingBoxPuzzle.cs` | 좌표 변환, 유효 DropZone, Row Constraint |
-| 8 | Event / Result Pipeline | `EventManager.cs`, `ResultManager.cs` | 데이터 기반 조건 판정, 실행 모드와 결과 처리 |
-| 9 | Save Reliability | `SaveManager.cs` | Atomic Write, 타입 보존, 백업·fallback 복구 |
+| 1 | Event / Result Pipeline | `EventManager.cs`, `ResultManager.cs` | 데이터 기반 조건 판정, 실행 모드와 결과 처리 |
+| 2 | Save Reliability | `SaveManager.cs` | Atomic Write, 타입 보존, 백업·fallback 복구 |
+| 3 | ActionPoint State Flow | `ActionPointManager.cs`, Room별 클래스 | 공통 상태 흐름과 콘텐츠별 예외 분리 |
+| 4 | Puzzle Validation | `SewingBoxBead.cs`, `SewingBoxPuzzle.cs` | 좌표 변환, 유효 DropZone, Row Constraint |
+| 5 | Skill Data / Runtime | `SOSkill.cs`, `SkillRuntime.cs` | 정적 설정 데이터와 슬롯별 플레이 상태 분리 |
+| 6 | Skill Activation Pipeline | `PlayerSkillController.cs`, `SkillExecutor.cs` | 사용 가능 상태 검사, 실행 결과 반환, 성공 시 쿨타임 적용 |
+| 7 | Target / Status Handling | `SkillExecutor.cs`, `DotStatusEffect.cs`, `EnemyHealth.cs` | 대상 탐색, 사거리 검증, DoT, 사망 대상 필터링, 중복 피해 방지 |
+| 8 | Combat Feedback Integration | Presenter 및 UI 파일 | 전투 상태와 UI 표현 책임 분리, Runtime 기반 쿨타임 표시 |
+| 9 | SFX Channel Policy | `SoundPlayer.cs` | Low/High 채널 범위, Round-robin, Voice Stealing |
 | 10 | Log Retry | `EndingLogQueueManager.cs`, `EndingLogReporter.cs` | 로그 식별, 중복 방지, 전송 실패 재시도 |
 | 11 | Mini-game Prototype | `MiniGameManager.cs`, 개별 Manager | 공통 흐름, 입력·시간·완료 조건 |
 
@@ -161,3 +161,12 @@ SOSkill
 - `MiniGame4Manager.cs`: 터치 유지, 진행도 변화와 랜덤 방해
 - `PlayerController.cs`: 모바일 입력과 이동 처리
 - `ScrollingBackground.cs`: 달리기 상태와 배경 이동 연결
+
+---
+
+## 개발 도구 및 서비스 통합 자료
+
+아래 두 프로젝트는 Unity C# 소스코드 목록과 구분합니다.
+
+- [Unity QA Companion](./03_Technical_Notes/06_UnityQACompanion_AI_Workflow.md): QA 흐름 및 데이터 검증 규칙, [별도 웹 도구 저장소](https://github.com/jieundino/Unity-QA-Companion).
+- [읽어볼래](./03_Technical_Notes/07_Readable_Service_Integration.md): PM·데이터 정제·Azure VM 배포 및 통합 검증 사례. 팀 코드는 포함하지 않았습니다.
