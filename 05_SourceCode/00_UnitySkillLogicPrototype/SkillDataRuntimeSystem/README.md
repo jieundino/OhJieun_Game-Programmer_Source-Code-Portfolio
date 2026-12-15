@@ -1,5 +1,7 @@
 # Skill Data & Runtime System
 
+> **제작 범위:** 이 코드는 인터넷 강의와 AI 에이전트의 코드 생성·수정 도움을 받은 개인 Unity 학습 프로토타입의 일부입니다. 지원자가 코드를 프로젝트에 적용하고 Unity에서 동작을 직접 검증했습니다.
+
 스킬의 **정적 설정 데이터**와 플레이 중 변경되는 **Runtime 상태**를 분리한 구조입니다.  
 ScriptableObject는 스킬 명세를 관리하고, 별도의 C# Runtime 객체는 남은 쿨타임을 관리합니다.
 
@@ -24,7 +26,8 @@ ScriptableObject는 스킬 명세를 관리하고, 별도의 C# Runtime 객체�
 > **Role:** Solo Developer / System Designer  
 > **Contribution:** 스킬 설정 데이터와 슬롯별 Runtime 상태 구조 설계·구현 및 쿨타임 상태 검증
 
-직접 작성:
+제출 파일
+
 - `SOSkill.cs`
 - `SkillRuntime.cs`
 ---

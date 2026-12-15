@@ -4,7 +4,7 @@
 
 ## 코드 소유 범위
 
-- 제출 파일 작성·수정 비중: 100%
+- 제출 범위: 지원자가 작성하거나 수정한 담당 파일
 - 얼굴 인식, AR, TTS 등 다른 팀원의 구현은 포함하지 않음
 - Scene, Prefab, UI 연결과 일부 데이터에 의존하는 코드 검토용 자료
 - 프로젝트 전체 기여 비중은 상위 [`../../01_Project_Contribution.md`](../../01_Project_Contribution.md) 참고
@@ -27,4 +27,4 @@
 - Android 환경의 실제 터치·UI·상태 흐름 검증
 - 사용자 테스트 결과와 검증 한계 문서화
 
-상세 설명은 [`04_Technical_Notes/05_HeyCheese_Minigame_Logic.md`](../../04_Technical_Notes/05_HeyCheese_Minigame_Logic.md)를 참고합니다.
+상세 설명은 [`03_Technical_Notes/05_HeyCheese_Minigame_Logic.md`](../../03_Technical_Notes/05_HeyCheese_Minigame_Logic.md)를 참고합니다.

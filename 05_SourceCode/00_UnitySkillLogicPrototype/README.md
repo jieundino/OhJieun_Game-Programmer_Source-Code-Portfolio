@@ -4,28 +4,28 @@ Unity C#으로 구현한 **전투 스킬 로직 기술 검증 프로토타입**�
 
 일반적인 전투 스킬 명세를 `Data → Runtime State → Validation → Execution → Feedback` 단계로 분해하고, Normal, DoT, Area 스킬의 실행 흐름과 예외 조건을 작은 Unity 환경에서 구현·검증했습니다.
 
-본 폴더에는 전체 Unity 프로젝트가 아니라 포트폴리오 검토에 필요한 **직접 작성한 핵심 C# 코드**를 정리했습니다.
+시스템별로 핵심 C# 파일을 선별했습니다.
 
-- [Architecture & Feature Verification 문서](../../04_Technical_Notes/00_UnitySkillLogicPrototype_Architecture_Verification.md)
+- [스킬 구조와 기능 검증](../../03_Technical_Notes/00_UnitySkillLogicPrototype_Architecture_Verification.md)
 
 <br>
 
-## 📌 Project Overview
+## 프로젝트 개요
 
 | 항목 | 내용 |
 | :--- | :--- |
 | **프로젝트명** | Unity Skill Logic Prototype |
-| **프로젝트 유형** | Skill Feature Verification Prototype |
+| **프로젝트 유형** | 스킬 기능 검증용 프로토타입 |
 | **플랫폼** | PC / Unity Prototype |
 | **엔진** | Unity |
 | **개발 언어** | C# |
 | **개발 기간** | 2026.07 |
-| **개발 형태** | Solo Development |
-| **담당 역할** | System Design / Client Programming / Feature Verification |
+| **개발 형태** | 개인 학습 프로젝트 |
+| **담당 역할** | 스킬 구조 설계, AI 보조 구현, Unity 기능 검증 |
 
 <br>
 
-## 🎯 Prototype Goal
+## 검증 목표
 
 완성형 전투 시스템을 제작하는 것보다 다음 질문을 검증하는 데 목적을 두었습니다.
 
@@ -49,31 +49,11 @@ Cooldown / Animation / UI Feedback
 
 <br>
 
-## 🙋‍♀️ My Role
+## 학습·구현·검증
 
-> **Project:** Unity Skill Logic Prototype  
-> **Role:** Solo Developer / System Designer  
-> **Contribution:** 스킬 시스템 요구사항 정의, 구조 설계, 구현·수정 및 기능 검증
+인터넷 강의로 스킬 구조를 학습하고 AI 에이전트의 도움을 받아 코드를 생성·수정했습니다. AI가 제안한 QA 항목을 바탕으로 정상 동작과 실패 조건을 Unity에서 직접 확인했습니다.
 
-본 프로젝트는 개인 기술 프로토타입으로 진행했으며 다음 영역을 직접 설계하고 구현했습니다.
-
-- ScriptableObject 기반 스킬 데이터 구조 설계
-- Skill Data와 Runtime State 분리
-- 스킬 슬롯별 쿨타임 상태 관리
-- 스킬 사용 요청과 실제 효과 실행 책임 분리
-- 가장 가까운 적 자동 탐색 및 사거리 검증
-- Normal / DoT / Area 스킬 실행 규칙 구현
-- Coroutine 기반 DoT 처리
-- 범위 공격 대상 중복 제거
-- Enemy Health 및 사망 상태 구현
-- 이벤트 기반 Enemy Health Bar 갱신
-- Skill Cooldown UI 및 범위 Indicator 구현
-- 카메라 기준 이동과 스킬 사용 방향 전환 구현
-- 기능별 성공·실패·경계 조건 검증 시나리오 정의
-
-생성형 AI는 설계 대안 비교, API 및 구현 방식 검토,
-디버깅과 테스트 케이스 점검을 위한 보조 도구로 활용했습니다.
-최종 구조 선택, 코드 통합, 예외 조건 정의와 실행 결과 검증은 직접 수행했습니다.
+[AI 협업과 기능 검증](../../docs/AI_ASSISTED_DEVELOPMENT.md) · [기여 범위](../../01_Project_Contribution.md)
 
 <br>
 
