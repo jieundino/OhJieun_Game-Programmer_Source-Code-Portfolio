@@ -10,8 +10,8 @@ public class EndingLogQueueManager : MonoBehaviour
     public static EndingLogQueueManager Instance;
 
     [Header("Google Apps Script Web App")]
-    [SerializeField] private string webAppUrl = "WEBAPPURLTEMPORARY";
-    [SerializeField] private string apiKey = "APIKEY_FourfootstepsLog";
+    [SerializeField] private string webAppUrl = "";
+    [SerializeField] private string apiKey = "";
 
     [Header("Queue / Retry")]
     [SerializeField] private int maxQueueSize = 20;
