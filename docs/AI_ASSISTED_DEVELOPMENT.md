@@ -17,3 +17,8 @@ Unity 프로젝트에서 기록한 이슈를 테스트 케이스, 빌드 실행 
 [QA 워크플로와 검증 규칙](../03_Technical_Notes/06_UnityQACompanion_AI_Workflow.md) · [실행 데모](https://unity-qa-companion.vercel.app/)
 
 [팀 프로젝트에서 맡은 작업](../01_Project_Contribution.md)
+
+
+## C++ 전공 실습 후속 개선 (2026.12.16)
+
+지원자가 개선을 요청한 Lab 05-1과 Lab 14-1의 별도 개선본은 ChatGPT가 코드 작성, C++17 컴파일 및 sanitizer 실행 검증을 수행했습니다. 기존 과제 원본과 구분하며 지원자의 독립 작성·직접 검증으로 표시하지 않습니다. [개선 및 검증 기록](../06_CPP_Fundamentals/REVIEW_2026.md)
