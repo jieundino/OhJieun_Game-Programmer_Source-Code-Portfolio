@@ -4,7 +4,7 @@
 
 Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서는 메인 클라이언트 프로그래머로 CSV 기반 대사·이벤트, 저장·복원, 연구 로그 수집을 담당했습니다. 필연과 우연에서는 퍼즐 입력, 행동력·날짜 전환, 효과음 채널을 구현했습니다. 반복 입력이나 저장 실패처럼 정상적인 플레이 경로에서 벗어나는 문제를 재현하고 수정해 왔습니다.
 
-[Notion 포트폴리오](https://rich-ulna-bb7.notion.site/Unity-C-Game-Programmer-Portfolio-cebdb6505b7c839cb7d381a8c769ed5b) · [프로젝트별 기여 범위](./01_Project_Contribution.md) · [소스코드 인덱스](./02_SourceCode_Index.md)
+[Notion 포트폴리오](https://rich-ulna-bb7.notion.site/Game-Client-Programmer-Portfolio-cebdb6505b7c839cb7d381a8c769ed5b) · [프로젝트별 기여 범위](./01_Project_Contribution.md) · [소스코드 인덱스](./02_SourceCode_Index.md)
 
 ## 대표 프로젝트
 
@@ -29,11 +29,16 @@ Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서
 
 [런타임 문제 및 수정 기록](./04_Runtime_Issue_Analysis/Runtime_Issue_Analysis.md)
 
+## 팀 개발에서의 콘텐츠 수정과 오류 대응
+
+- **네 발자국:** 대사 데이터의 SoundID로 효과음을 연결하고 Next에 Event ID를 지정하는 방식을 코드와 함께 팀원에게 설명했습니다. 콘텐츠 데이터와 실행 코드를 분리해 이미 정의된 규칙 안에서는 코드 수정 없이 대사와 이벤트를 연결할 수 있도록 했습니다. [이벤트 기술 노트](./03_Technical_Notes/03_FourFootsteps_CSV_Event_System.md)
+- **필연과 우연:** 비대면 회의에서 재현 조건과 수정 범위가 엇갈리는 문제를 줄이기 위해 발생 환경, 재현 단계, 기대·실제 결과, 로그와 추정 원인을 Notion에 정리해 공유했습니다. 수정 후 관련 상태와 UI를 다시 확인했습니다. [런타임 이슈 기록](./04_Runtime_Issue_Analysis/Runtime_Issue_Analysis.md)
+
 ## 프로그래밍 기본기 및 전공 학습
 
 주력 개발 언어는 C#이며, C++는 대학 전공 수업에서 학습했습니다. [C++ 전공 실습 기록](./06_CPP_Fundamentals/)에 2021년 2학기 2~7·9~12·14주차의 콘솔 실습 19개를 정리했습니다. 클래스·생성자·소멸자, 헤더/구현 분리, 깊은 복사, 포인터/참조 오버로딩, 객체 합성, 연산자 오버로딩, 상속, 순수 가상 함수와 동적 디스패치를 확인할 수 있습니다. C++ 게임 개발 경험과는 구분합니다.
 
-Unity 프로젝트에서 적용한 기본기: Dictionary 기반 데이터 조회, Queue 기반 실행 순서, HashSet 기반 중복 제거, 추상 클래스와 상속, 직렬화 및 파일 처리, UI 좌표 변환. 운영체제 아키텍처와 게임 그래픽스의 별도 구현 증빙은 이 저장소에 포함하지 않았습니다.
+Unity 프로젝트에서 적용한 기본기: Dictionary 기반 데이터 조회, Queue 기반 실행 순서, HashSet 기반 중복 제거, 추상 클래스와 상속, 직렬화 및 파일 처리, UI 좌표 변환. C++ 실습에서는 포인터의 주소 공유와 복사 생성자, 기반 클래스 포인터를 통한 가상 함수 호출을 다뤘습니다. [깊은 복사 오류 분석](./06_CPP_Fundamentals/Lab_05_1/DEBUGGING.md) · [가상 함수 실습](./06_CPP_Fundamentals/Lab_14_1/main.cpp)
 
 ## 개발 도구와 서비스 통합
 
