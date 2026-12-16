@@ -298,3 +298,7 @@ BGE-M3와 LightGBM은 팀 서비스의 기술 구성입니다. 모델 전체의 
 | Hey Cheese! | Unity C# Client | 공동개발 | 미니게임 입력, 조건 판정, 상태 피드백 | 담당 파일 선별 |
 | Unity QA Companion | QA Workflow Tool (Web) | 개인 프로젝트 | QA 파이프라인 설계, 프롬프트 명세화, 스키마·예외 검증 | 별도 저장소 분리 ([GitHub](https://github.com/jieundino/Unity-QA-Companion)) |
 | 읽어볼래 | AI 추천 웹 서비스 | 6인 팀 | PM, 데이터 정제, API 연동 확인, 배포 및 통합 검증 | C# 코드 없음 / 기술 문서 |
+
+## 대학 C++ 실습 자료 (2021년 2학기)
+
+[전공 실습 아카이브](./06_CPP_Fundamentals/)는 학부 과제 보고서에서 정리한 콘솔 예제입니다. 현재 공개용 코드 정리 및 컴파일 확인에는 AI를 활용했습니다. 상용 C++ 게임 개발 경험 또는 신규 개인 게임 프로젝트로 분류하지 않습니다.

@@ -3,7 +3,7 @@
 # Save System
 
 게임 데이터의 저장·로드·초기화를 담당하는 시스템입니다.  
-강제 종료 상황에서도 데이터가 파손되지 않도록 Atomic Write 방식을 설계했고,  
+저장 중 강제 종료로 인한 손상 가능성을 낮추기 위해 임시 파일 교체 방식을 적용했고,  
 버전 간 타입 불일치를 자동으로 복구하는 Fallback 로직을 구현했습니다.
 
 ---
@@ -25,7 +25,7 @@
 
 **Atomic Write**
 
-임시 파일(`.tmp`)에 먼저 쓰고, `File.Replace`로 원자적으로 교체합니다. 교체 전 기존 파일은 `.bak`으로 백업됩니다. `File.Replace`가 실패하면(일부 환경에서 발생) `File.Delete` → `File.Move`로 폴백합니다.
+임시 파일(`.tmp`)에 먼저 쓰고, `File.Replace`로 원자적으로 교체합니다. 교체 전 기존 파일은 `.bak`으로 백업됩니다. `File.Replace`가 실패하면(일부 환경에서 발생) `File.Delete` → `File.Move`로 폴백합니다. 이 fallback은 원자성을 보장하지 않으며 중단 시 원본 경로가 비어 있을 수 있습니다.
 
 ```csharp
 private static void AtomicWrite(string path, string content)
@@ -140,7 +140,7 @@ SaveManager
 ## 사용 기술
 
 - `Newtonsoft.Json` (`JsonConvert`) — `Dictionary<int, bool>` 복합 타입 직렬화/역직렬화
-- Atomic Write (`File.Replace`) — 저장 중 강제 종료 시 데이터 파손 방지
+- Atomic Write (`File.Replace`) — 저장 중 파일 손상 가능성 감소
 - `lock` 키워드 — 멀티스레드 저장 경합 방지
 - 타입 정보 분리 저장 (`variablesTypeToJson`) — 역직렬화 타입 손실 방지
 - `Application.persistentDataPath` — 플랫폼별 저장 경로 자동 처리

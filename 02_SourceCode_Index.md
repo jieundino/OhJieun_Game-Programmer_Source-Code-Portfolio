@@ -18,14 +18,15 @@
 | 1 | Event / Result Pipeline | `EventManager.cs`, `ResultManager.cs` | 데이터 기반 조건 판정, 실행 모드와 결과 처리 |
 | 2 | Save Reliability | `SaveManager.cs` | Atomic Write, 타입 보존, 백업·fallback 복구 |
 | 3 | ActionPoint State Flow | `ActionPointManager.cs`, Room별 클래스 | 공통 상태 흐름과 콘텐츠별 예외 분리 |
-| 4 | Puzzle Validation | `SewingBoxBead.cs`, `SewingBoxPuzzle.cs` | 좌표 변환, 유효 DropZone, Row Constraint |
-| 5 | Skill Data / Runtime | `SOSkill.cs`, `SkillRuntime.cs` | 정적 설정 데이터와 슬롯별 플레이 상태 분리 |
-| 6 | Skill Activation Pipeline | `PlayerSkillController.cs`, `SkillExecutor.cs` | 사용 가능 상태 검사, 실행 결과 반환, 성공 시 쿨타임 적용 |
-| 7 | Target / Status Handling | `SkillExecutor.cs`, `DotStatusEffect.cs`, `EnemyHealth.cs` | 대상 탐색, 사거리 검증, DoT, 사망 대상 필터링, 중복 피해 방지 |
-| 8 | Combat Feedback Integration | Presenter 및 UI 파일 | 전투 상태와 UI 표현 책임 분리, Runtime 기반 쿨타임 표시 |
-| 9 | SFX Channel Policy | `SoundPlayer.cs` | Low/High 채널 범위, Round-robin, Voice Stealing |
-| 10 | Log Retry | `EndingLogQueueManager.cs`, `EndingLogReporter.cs` | 로그 식별, 중복 방지, 전송 실패 재시도 |
-| 11 | Mini-game Prototype | `MiniGameManager.cs`, 개별 Manager | 공통 흐름, 입력·시간·완료 조건 |
+| 4 | Dialogue Queue | `DialogueManager.cs` | 대사 요청의 실행 순서 관리 |
+| 5 | Puzzle Validation | `SewingBoxBead.cs`, `SewingBoxPuzzle.cs` | 좌표 변환, 유효 DropZone, Row Constraint |
+| 6 | SFX Channel Policy | `SoundPlayer.cs` | Low/High 채널 범위, Round-robin, Voice Stealing |
+| 7 | Log Retry | `EndingLogQueueManager.cs`, `EndingLogReporter.cs` | 로그 식별, 중복 방지, 전송 실패 재시도 |
+| 8 | Skill Data / Runtime | `SOSkill.cs`, `SkillRuntime.cs` | 정적 설정 데이터와 슬롯별 플레이 상태 분리 |
+| 9 | Skill Activation Pipeline | `PlayerSkillController.cs`, `SkillExecutor.cs` | 사용 가능 상태 검사, 실행 결과 반환, 성공 시 쿨타임 적용 |
+| 10 | Target / Status Handling | `SkillExecutor.cs`, `DotStatusEffect.cs`, `EnemyHealth.cs` | 대상 탐색, 사거리 검증, DoT, 사망 대상 필터링, 중복 피해 방지 |
+| 11 | Combat Feedback Integration | Presenter 및 UI 파일 | 전투 상태와 UI 표현 책임 분리, Runtime 기반 쿨타임 표시 |
+| 12 | Mini-game Prototype | `MiniGameManager.cs`, 개별 Manager | 공통 흐름, 입력·시간·완료 조건 |
 
 ---
 
@@ -170,3 +171,7 @@ SOSkill
 
 - [Unity QA Companion](./03_Technical_Notes/06_UnityQACompanion_AI_Workflow.md): QA 흐름 및 데이터 검증 규칙, [별도 웹 도구 저장소](https://github.com/jieundino/Unity-QA-Companion).
 - [읽어볼래](./03_Technical_Notes/07_Readable_Service_Integration.md): PM·데이터 정제·Azure VM 배포 및 통합 검증 사례. 팀 코드는 포함하지 않았습니다.
+
+## 대학 C++ 전공 실습
+
+[06_CPP_Fundamentals](./06_CPP_Fundamentals/) — 2021년 2학기 과제의 클래스, 헤더/구현 분리, 복사 생성자·동적 메모리, 포인터/참조 오버로딩, 객체 합성 실습. 게임 프로젝트와 구분하며 이번 공개용 정리에는 AI를 활용했습니다.
