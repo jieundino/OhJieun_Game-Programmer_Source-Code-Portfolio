@@ -8,15 +8,11 @@ Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서
 
 ## 🎮 게임 플레이 · 영상 · 팀 원본 프로젝트
 
-채용 담당자가 결과물을 바로 확인할 수 있도록 출시작과 테스트 빌드 프로젝트의 링크를 모았습니다. **팀 원본 GitHub는 공동 제작 프로젝트의 소스코드 저장소이며, 클릭 즉시 게임이 실행되는 링크는 아닙니다.** 제 담당 코드는 아래 대표 프로젝트의 개인 코드 링크를 참고해 주세요.
-
 | 게임 | 직접 플레이 / 빌드 접근 | 플레이 영상 | 팀 원본 GitHub |
 | --- | --- | --- | --- |
 | **네 발자국** · PC 출시 | [STOVE에서 게임 확인·플레이](https://store.onstove.com/ko/games/103726) | [플레이 영상](https://youtu.be/013OU2ZJlbk) | [Team Meowment · FourFootsteps](https://github.com/zen0113/FourFootsteps) |
 | **필연과 우연** · PC/iOS 출시 | [STOVE에서 게임 확인·플레이](https://store.onstove.com/ko/games/102828) · [iOS App Store](https://apps.apple.com/kr/app/%ED%95%84%EC%97%B0%EA%B3%BC-%EC%9A%B0%EC%97%B0/id6757942408) | [플레이 영상](https://youtu.be/kjaH9fDRmMo) | [Team Fate · 원본 저장소](https://github.com/ollan365/Fate) |
-| **Hey Cheese!** · Android 테스트 빌드 | **공개 설치 파일 확인되지 않음** (상용 출시작 아님) | [시연 영상](https://youtu.be/4RVUEoXP8Yw) | [Team EMO · HeyCheese](https://github.com/limce106/HeyCheese) |
-
-> **플레이 안내:** STOVE 및 App Store의 이용·설치 가능 여부는 스토어의 현재 배포 정책과 기기 환경에 따릅니다. Hey Cheese!는 Android 테스트 빌드 경험이 있지만, 확인된 공개 APK/배포 링크가 없어 영상과 팀 원본 코드만 제공합니다. 세 저장소의 GitHub Releases에서는 현재 공개 릴리스를 확인하지 못했습니다. 팀 프로젝트 전체 코드와 개인 기여 코드는 구분해 주세요.
+| **Hey Cheese!** · Android 테스트 빌드 | — | [시연 영상](https://youtu.be/4RVUEoXP8Yw) | [Team EMO · HeyCheese](https://github.com/limce106/HeyCheese) |
 
 ## 대표 프로젝트
 
