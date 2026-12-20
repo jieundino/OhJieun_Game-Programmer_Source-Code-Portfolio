@@ -15,6 +15,12 @@ Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서
 | **Unity Skill Logic Prototype** (2026.07) | 개인 학습 프로젝트. 강의와 AI 코드 생성·수정 도움으로 스킬 데이터와 실행 상태, 대상 판정, 쿨타임을 구현하고 Unity에서 직접 검증 | [코드](./05_SourceCode/00_UnitySkillLogicPrototype/) · [영상](https://youtu.be/QM03HsZIwEM) |
 | **Hey Cheese!** (2025.03–07) | 4인 팀 / 미니게임 클라이언트 개발. 4종 미니게임의 터치 입력, 타이머, 완료 및 재시작 상태, UI 피드백 | [코드](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) · [영상](https://youtu.be/4RVUEoXP8Yw) |
 
+## 진행 중인 게임 최적화 — Guilty Escape (2026.12)
+
+2022년 팀 제작 3D 퍼즐 게임을 개인 저장소에서 분석·개선하고 있습니다. Windows Player 계측 후 Smartphone 본체 텍스처 5개의 압축 설정을 조정해 관련 6개 텍스처 Native Size 합계를 **107.00 → 27.00 MiB (−74.76%)**로 낮췄습니다. Release 배포 크기는 **−6.81%**, 책 미니게임 GC Alloc/frame **p50은 88 → 50 B**였습니다. 단, p99는 260 → 300 B로 증가했고 변경 후 Release는 타이틀만 측정해 전체 게임 FPS·프로세스 메모리 개선은 주장하지 않습니다.
+
+[최적화 기술 노트](./03_Technical_Notes/08_GuiltyEscape_Windows_Optimization.md) · [코드와 측정 기록](https://github.com/jieundino/Unity-3d-game-remake/tree/perf/guilty-escape-optimization) · [변경 커밋](https://github.com/jieundino/Unity-3d-game-remake/commit/2abb5c00e6819328549a32ec29357b2dd22dc25a)
+
 ## 기술 및 권장 코드 열람 순서
 
 | 역량 | 실제 적용 사례 | 기술 노트 |
