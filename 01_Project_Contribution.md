@@ -133,7 +133,7 @@
 ## 2.5 협업 경계
 
 - 전체 스토리, 아트, 사운드 리소스 제작과 일부 클라이언트 기능은 다른 팀원이 담당했습니다.
-- 제출 코드는 지원자가 직접 구현하거나 직접 수정한 기능으로 한정했습니다.
+- 제출 코드는 제가 구현하거나 직접 수정한 기능을 선별했습니다. 필연과 우연의 AI 활용 범위는 상단 표에 구분했습니다.
 - Scene·Prefab·데이터와 다른 Manager에 대한 의존성은 각 폴더 README에 명시했습니다.
 
 ### 저장 데이터와 일시적 실행 상태
@@ -181,7 +181,7 @@
 - AND / OR 조건 판정과 Instant / Sequential 실행 모드
 - 선택·조사 결과와 멀티엔딩 분기 상태 관리
 - Newtonsoft.Json 기반 Save/Load
-- Atomic Write, `.bak` 백업과 레거시 복구
+- 임시 파일·`File.Replace`·`.bak` 백업과 예외 상황의 대체 저장 경로
 - 사용자 행동 로그 수집, 중복 방지와 Retry Queue
 - 출시·실험 빌드 기능 점검
 - 시스템 구조와 사용자 테스트 결과 문서화
@@ -192,14 +192,14 @@
 | --- | --- | --- |
 | `DialogueSystem` | `DialogueManager.cs`, `KoreanJosa.cs` | Queue 기반 대사 요청 순서 제어 |
 | `EventResultSystem` | `EventManager.cs`, `ResultManager.cs` | 데이터 기반 조건 판정과 결과 실행 |
-| `SaveSystem` | `SaveManager.cs` | Atomic Write, 타입 보존, fallback 복구 |
+| `SaveSystem` | `SaveManager.cs` | 임시 파일·백업, 타입 보존, 대체 저장 경로 |
 | `LogSystem` | Queue/Reporter/Types 파일 | 로그 식별, 실패 보존과 재전송 |
 
 ## 3.5 협업 경계
 
 - 아트 리소스와 캐릭터 애니메이션은 다른 팀원이 담당했습니다.
 - 일부 콘텐츠 데이터는 팀 기획 논의를 바탕으로 공동 작성했습니다.
-- 팀 저장소 전체 코드가 아니라 지원자가 직접 작성·수정한 클라이언트 시스템만 제출했습니다.
+- 팀 저장소 전체 코드가 아니라 지원자가 구현·수정에 참여한 클라이언트 시스템 파일만 선별했습니다. 네 발자국의 AI 활용 범위는 상단 표에 명시했습니다.
 - 원본 프로젝트에 필요한 의존성은 시스템별 README에 정리했습니다.
 
 ### 화면 상태·표시 데이터 수정
@@ -216,7 +216,7 @@
 
 - 대사 동시 호출 충돌 → Dialogue Queue 도입
 - 결과 실행 순서 충돌 → Instant / Sequential 모드 분리
-- 저장 중 파일 손상 → Atomic Write와 백업 적용
+- 저장 파일 교체 중 오류 대응 → 임시 파일·백업·대체 저장 경로 추가
 - 복합 타입 역직렬화 실패 → 전용 직렬화와 fallback 복구
 - 로그 중복·소실 → RunID/eventId와 Retry Queue 적용
 - UnityEvent 씬 경계 참조 → ScriptableObject Command 구조로 개선
