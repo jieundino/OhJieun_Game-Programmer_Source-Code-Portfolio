@@ -223,6 +223,9 @@
 - Coroutine 기반 카운트다운, 제한 시간과 이동 연출
 - Slider, Text, Sprite 기반 상태 피드백
 - Android 테스트 빌드 기능 점검
+- `SoundPlayer.cs`에서 TTS 다운로드 오류·빈 응답·AudioClip 생성 실패 검사 및 오류 시 재생 중단
+- `ReadText` 입력 문자열의 `Regex` 특수문자 필터 추가
+- TTS·터치 효과음 AudioSource와 설정 슬라이더 연동
 - 사용자 테스트 결과 정리와 논문 작성 참여
 
 ## 4.4 제출 코드
@@ -236,11 +239,13 @@
 | `PlayerController.cs` | 터치 입력, 이동과 Burst 처리 |
 | `ScrollingBackground.cs` | 플레이 상태와 배경 스크롤 연결 |
 
+별도 팀 원본 커밋: [`SoundPlayer.cs` TTS 요청/클립 유효성 검사·볼륨·터치 효과음](https://github.com/limce106/HeyCheese/commit/ede1a0ea0e57b75a97f5960897cef7604aab5b56), [`ReadText` 정규식 전처리](https://github.com/limce106/HeyCheese/commit/f910954d3ae2431e30a35b2635372142496dc249).
+
 ## 4.5 협업 경계
 
-- 얼굴·표정 인식과 AR 기능 등 미니게임 외 시스템은 제출 코드 범위에서 제외했습니다.
+- 얼굴·표정 인식과 AR 기능은 제출 코드 범위에서 제외했습니다. TTS 최초 구현은 다른 팀원 작업이며, 위 SoundPlayer 보완과 음향 설정 연동은 지원자 커밋으로 확인됩니다.
 - 아트 리소스와 전체 에피소드 기획은 팀 협업 결과입니다.
-- 제출 자료는 미니게임 클라이언트 코드로 구성했습니다.
+- 개인 포트폴리오 선별 코드에는 미니게임 파일을 수록했고, TTS 관련 수정 사항은 팀 원본 GitHub 커밋으로 연결했습니다.
 
 ## 4.6 대표적인 검증 경험
 
