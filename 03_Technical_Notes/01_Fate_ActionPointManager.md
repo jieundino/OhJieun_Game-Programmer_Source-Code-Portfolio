@@ -135,6 +135,20 @@ Coroutine으로 기어, 시계, 페이지, 페이드, BGM과 후속 이벤트를
 
 ---
 
-## 11. 게임 프로그래밍 역량
+## 11. 저장 상태와 실행 상태의 분리
+
+행동력을 모두 소모하던 중 게임을 종료한 뒤 불러오면 저장된 `RefillHeartsOrEndDay`가 그대로 복원되어 의도하지 않은 귀가 이벤트가 실행될 수 있었습니다.
+
+`RefillHeartsOrEndDay`를 저장 데이터에서 제외하고 `ActionPointManager`의 런타임 필드로 옮겨 초기화했습니다. Room2 마지막 날의 `EventEndRoom2` 처리 후에는 플래그를 해제해 대화 종료가 반복되는 문제도 수정했습니다.
+
+[일시적 상태 분리 커밋](https://github.com/ollan365/Fate/commit/5fdaa5808734) · [마지막 날 반복 호출 수정](https://github.com/ollan365/Fate/commit/4beb4876e631)
+
+### 이어하기 화면 상태 복원
+
+대사 ID, 확대 화면, 선택된 `ZoomView`와 잠금장치 화면의 표시 상태를 저장·복원하도록 변경했습니다. 비활성 자식의 `CanvasGroup` 검색 경로를 추가해 로드 후 열려야 하는 패널이 보이지 않는 문제를 수정했습니다.
+
+[복원 관련 커밋](https://github.com/ollan365/Fate/commit/a5b8c038d388) · [오브젝트 등록·문 상태 개선](https://github.com/ollan365/Fate/commit/79ac17a941bb)
+
+## 12. 게임 프로그래밍 역량
 
 요구사항을 공통 절차와 예외 규칙으로 나누고, 실제 입력 경계 조건에서 발생한 상태 불일치를 재현·수정한 경험입니다. 현재 구조의 결합도와 확장 한계를 분석해 후속 리팩터링 방향까지 제시했습니다.
