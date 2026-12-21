@@ -1,5 +1,29 @@
 # AI 협업과 기능 검증
 
+## 팀 게임 개발 당시 AI 활용
+
+### 네 발자국 (2025~2026)
+
+코딩 작업의 **약 40~50%**에서 AI 도구를 활용했습니다. 개발 기한 내 기능을 완성하고 다른 기능 구현에 시간을 배분하기 위해 코드 초안과 오류 해결 제안을 참고했습니다. 제안 코드를 프로젝트 구조에 맞게 수정하고, Unity에서 실행하며 오류를 다시 확인했습니다.
+
+[CSV 기반 이벤트 시스템](../03_Technical_Notes/03_FourFootsteps_CSV_Event_System.md) · [씬 전환 UI 초기화 커밋](https://github.com/zen0113/FourFootsteps/commit/d03701bc51f6)
+
+### 필연과 우연 (2024~2026)
+
+코딩 작업의 **약 20~30%**에서 AI 도움을 받았습니다. 날짜가 변경될 때 Day 이미지를 자연스럽게 넘기는 연출 구현 등 막힌 부분이나 컴파일 오류의 관련 코드를 질문하고, 제안을 수정·보완해 프로젝트에 적용했습니다. 모든 코드를 AI에 맡긴 방식은 아닙니다.
+
+[행동력·날짜 진행 시스템](../03_Technical_Notes/01_Fate_ActionPointManager.md) · [상태 복원 오류 커밋](https://github.com/ollan365/Fate/commit/5fdaa5808734)
+
+### Hey Cheese! (2025)
+
+**코드 작성에는 AI를 사용하지 않았습니다.** 시스템 구조와 게임 흐름을 구상할 때 아이디어 정리에 활용했습니다. 미니게임과 SoundPlayer 수정, 카메라·감정 분석 호출 순서 변경은 직접 코드를 작성·수정한 작업입니다.
+
+[카메라·표정 분석 순서 수정](https://github.com/limce106/HeyCheese/commit/d9ef99c22f00) · [TTS 오류 처리 커밋](https://github.com/limce106/HeyCheese/commit/ede1a0ea0e57b75a97f5960897cef7604aab5b56)
+
+위 비율은 코드 줄 수, 커밋 수 또는 AI가 작성한 코드의 비율이 아니라 **AI 도움을 활용한 코딩 작업의 개인 추정 비중**입니다. 프로젝트 기여도(팀 내 역할 분담 기준)와도 다른 지표입니다.
+
+---
+
 ## Unity Skill Logic Prototype (2026.07)
 
 인터넷 강의에서 배운 Unity 전투 스킬 구조를 바탕으로 Normal·DoT·Area 스킬을 다루는 개인 프로토타입을 만들었습니다. 기대 동작과 오류 상황을 AI 에이전트에 설명해 코드 생성·수정을 요청했고, 제안받은 코드를 Unity 프로젝트에 적용했습니다.
