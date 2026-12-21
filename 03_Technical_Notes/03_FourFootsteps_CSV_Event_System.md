@@ -132,3 +132,11 @@
 - 반복 수정이 예상되는 기능의 확장 지점 설계
 - 실행 순서와 동시 요청 충돌을 정책으로 정의
 - 현재 구조의 제약을 분석하고 에디터 검증 도구라는 후속 과제로 구체화
+
+## 추가 수정 기록
+
+- 씬 로드 시 실행 중인 UI Fade/Blink Coroutine과 CanvasGroup 알파를 초기화해 씬 전환 후 화면 효과가 남는 문제를 수정했습니다. [커밋](https://github.com/zen0113/FourFootsteps/commit/d03701bc51f6)
+- 기억 퍼즐의 CSV 원문과 화면 표시용 문자열을 분리하고, 퍼즐 UI를 열 때 현재 캐릭터 이름을 적용했습니다. [커밋](https://github.com/zen0113/FourFootsteps/commit/d765f63f403f)
+- 대사 빠른 출력 후 타자 속도 복원에 기본 속도 값을 직접 사용하도록 수정했습니다. [커밋](https://github.com/zen0113/FourFootsteps/commit/3f386c75417b)
+
+연구 로그 수집 기능은 정식 출시용 main에 병합하지 않고 [event-log-tracking 브랜치](https://github.com/zen0113/FourFootsteps/tree/event-log-tracking)에서 관리했습니다. [연구용 로그 기술 문서](../05_SourceCode/02_FourFootsteps_DataDrivenSystems/LogSystem/README.md)
