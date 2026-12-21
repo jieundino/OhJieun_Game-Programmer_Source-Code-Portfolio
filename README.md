@@ -18,12 +18,20 @@ Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서
 
 | 프로젝트 | 역할 및 구현 | 자료 |
 | --- | --- | --- |
-| **네 발자국** (2025.03–2026.02) | 4인 팀 / 메인 클라이언트. **전체 약 45% · 개발 약 60%**. CSV 이벤트·대사 Queue, Save/Load, 연구용 로그 전송·재시도. 초기 콘셉트 기획 참여 | [코드](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/) · [STOVE](https://store.onstove.com/games/103726) · [영상](https://youtu.be/013OU2ZJlbk) |
-| **필연과 우연** (2024.03–2026.01) | 6인 팀 / 클라이언트·시스템. **전체 약 20% · 개발 약 45%**. 드롭 퍼즐·상호작용, 행동력·날짜, AudioSource 채널 및 출시·전시 QA | [코드](./05_SourceCode/01_Fate_RuntimeSystems/) · [STOVE](https://store.onstove.com/ko/games/102828) · [영상](https://youtu.be/kjaH9fDRmMo) |
+| **네 발자국** (2025.03–2026.02) | 4인 팀 / 메인 클라이언트. **전체 약 45% · 개발 약 60%**. CSV 이벤트·대사 Queue, Save/Load, 씬 전환 UI 초기화. 별도 연구 브랜치에서 로그 전송·재시도 구현 | [코드](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/) · [STOVE](https://store.onstove.com/games/103726) · [영상](https://youtu.be/013OU2ZJlbk) |
+| **필연과 우연** (2024.03–2026.01) | 6인 팀 / 클라이언트·시스템. **전체 약 20% · 개발 약 45%**. 드롭 퍼즐·행동력·날짜, Save/Load 상태 복원, AudioSource 채널, 출시·전시 QA | [코드](./05_SourceCode/01_Fate_RuntimeSystems/) · [STOVE](https://store.onstove.com/ko/games/102828) · [영상](https://youtu.be/kjaH9fDRmMo) |
 | **Unity Skill Logic Prototype** (2026.07) | 개인 학습 프로젝트. 강의와 AI 코드 생성·수정 도움으로 스킬 데이터와 실행 상태, 대상 판정, 쿨타임을 구현하고 Unity에서 직접 검증 | [코드](./05_SourceCode/00_UnitySkillLogicPrototype/) · [영상](https://youtu.be/QM03HsZIwEM) |
-| **Hey Cheese!** (2025.03–07) | 4인 팀 / 미니게임 클라이언트. **전체 약 20% · 개발 약 25%**. 4종 미니게임 터치 입력·진행 상태, Android 빌드 점검, TTS 오류 방어·대사 특수문자 필터, 터치 효과음·볼륨 설정 | [코드](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) · [영상](https://youtu.be/4RVUEoXP8Yw) |
+| **Hey Cheese!** (2025.03–07) | 4인 팀 / 미니게임 클라이언트. **전체 약 20% · 개발 약 25%**. 4종 미니게임과 Android 빌드, TTS 오류 처리·문자열 전처리, 카메라 촬영·감정 분석 실행 순서 수정 | [코드](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) · [영상](https://youtu.be/4RVUEoXP8Yw) |
 
 **기여도:** 전체 프로젝트 비중에는 기획·아트 등 팀 업무를 포함하고, 개발 비중은 클라이언트 개발 파트를 기준으로 합니다. 수치는 역할 분담을 바탕으로 한 추정치입니다. [담당 범위 상세](./01_Project_Contribution.md)
+
+## 팀 게임의 AI 활용
+
+- **네 발자국:** 코딩 작업의 약 40~50%에서 AI 도구를 활용했습니다(개인 회고 기준). 구현 초안과 오류 해결에 활용하고, Unity에서 실행하며 수정·통합했습니다. 일정 내 기능 개발에 시간을 배분하기 위한 보조 수단이었습니다.
+- **필연과 우연:** 코딩 작업의 약 20~30%에서 AI 도움을 받았습니다(개인 회고 기준). 날짜 전환 연출 방식, 막히는 로직, 컴파일 오류의 원인 분석 및 수정안을 참고하고 직접 고쳐 적용했습니다.
+- **Hey Cheese!:** 코드 작성에는 AI를 사용하지 않았습니다. 시스템 구조와 흐름을 구상하는 단계에서 참고했습니다.
+
+비율은 AI가 작성한 코드 줄 수나 커밋 비중이 아니라, **개발 중 AI 도움을 활용했다고 기억하는 코딩 작업의 대략적인 비중**입니다. [AI 활용 및 실제 검증](./docs/AI_ASSISTED_DEVELOPMENT.md) · [프로젝트 기여 범위](./01_Project_Contribution.md)
 
 ## 진행 중인 게임 최적화 — Guilty Escape (2026.12)
 
@@ -41,7 +49,7 @@ Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서
 | UI와 입력 | RectTransformUtility 좌표 변환, DropZone 탐색 및 배치 제약, 터치 입력과 진행도 표시 | [퍼즐 코드](./05_SourceCode/01_Fate_RuntimeSystems/PuzzleDragAndDropSystem/) · [미니게임](./03_Technical_Notes/05_HeyCheese_Minigame_Logic.md) |
 | 자료구조 및 전투 검증 | ScriptableObject 설정과 슬롯별 상태 분리, HashSet으로 동일 적 중복 피해 방지 | [스킬 검증](./03_Technical_Notes/00_UnitySkillLogicPrototype_Architecture_Verification.md) |
 | 런타임 자원 관리 | AudioSource 예약 채널, Round-robin 탐색, Voice Stealing 및 반복 클릭 제어 | [SFX 채널](./03_Technical_Notes/02_Fate_SFX_Priority_Channel.md) |
-| 비동기 통신 | UnityWebRequest, PlayerPrefs 기반 재전송 대기열, 성공 응답 확인 후 제거 | [로그 코드](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/LogSystem/) |
+| 비동기 통신 | 연구용 브랜치의 UnityWebRequest·PlayerPrefs 재전송 대기열 및 회차별 로그 식별 | [로그 코드](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/LogSystem/) · [팀 원본 연구 브랜치](https://github.com/zen0113/FourFootsteps/tree/event-log-tracking) |
 
 [런타임 문제 및 수정 기록](./04_Runtime_Issue_Analysis/Runtime_Issue_Analysis.md)
 
