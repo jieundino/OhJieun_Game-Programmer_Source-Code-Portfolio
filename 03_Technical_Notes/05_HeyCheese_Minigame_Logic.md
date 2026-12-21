@@ -70,6 +70,21 @@ Slider, Text와 Sprite를 사용해 현재 진행도, 남은 시간과 결과를
 
 ---
 
+## TTS 응답 처리 및 대사 전처리 (팀 원본 커밋)
+
+기존 TTS 기능은 팀원이 먼저 구현했습니다. 이후 제가 `SoundPlayer.cs`에 다음 처리를 추가했습니다.
+
+- `WWW.error` 검사 후 오류 로그를 남기고 Coroutine 종료
+- 다운로드한 바이트가 0이거나 `GetAudioClip()` 결과가 null이면 재생 중단
+- `ReadText()`에서 `Regex.Replace(input, @"[^가-힣a-zA-Z0-9\s.,!?]", "")`로 허용 문자 외 특수문자 제거
+- TTS용 `AudioSource`·볼륨 슬라이더와 터치 효과음용 별도 `AudioSource` 연결
+
+요청 제한(`Too Many Requests`) 자체를 없앤 것은 아닙니다. 오류 응답을 그대로 오디오로 재생하지 않도록 검사 조건을 추가했습니다.
+
+[다운로드·오디오 검사 및 설정 관련 커밋](https://github.com/limce106/HeyCheese/commit/ede1a0ea0e57b75a97f5960897cef7604aab5b56) · [특수문자 전처리 커밋](https://github.com/limce106/HeyCheese/commit/f910954d3ae2431e30a35b2635372142496dc249)
+
+---
+
 ## 6. 검증 항목
 
 | 항목 | 확인 내용 |
