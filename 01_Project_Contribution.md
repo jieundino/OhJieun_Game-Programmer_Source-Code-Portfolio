@@ -8,10 +8,22 @@
 | --- | --- | ---: | ---: | --- |
 | [네 발자국](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/) | 4인 · 메인 클라이언트 / 초기 콘셉트 기획 | 약 45% | 약 60% | CSV 대사·이벤트, Save/Load, 연구용 행동 로그, 출시 빌드 점검 |
 | [필연과 우연](./05_SourceCode/01_Fate_RuntimeSystems/) | 6인 · 클라이언트·시스템 / QA | 약 20% | 약 45% | 반짇고리 퍼즐, 행동력·날짜, 상호작용, SFX 채널, 출시·전시 QA |
-| [Hey Cheese!](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) | 4인 · 미니게임 클라이언트 | 약 20% | 약 25% | 4종 미니게임의 터치 입력·상태·UI, Android 테스트 빌드 점검 |
+| [Hey Cheese!](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) | 4인 · 미니게임 클라이언트 | 약 20% | 약 25% | 4종 미니게임, TTS 오류 처리, 촬영·감정 분석 호출 순서, Android 점검 |
 | [읽어볼래](./03_Technical_Notes/07_Readable_Service_Integration.md) | 6인 · PM / 서비스 기획·데이터·통합 | 약 30% | — | 표준 태그·취향 매핑, 추천 평가 취합, Azure VM·Docker 교체 및 API 검증 |
 
 기여도는 팀 내 역할 분담에 따른 **개인 추정치**입니다. 개발 파트 비율이 별도로 확인되지 않은 읽어볼래에는 기재하지 않았습니다. 팀 원본 저장소와 개인 선별 코드는 구분합니다.
+
+---
+
+## 팀 게임 AI 활용 범위
+
+| 프로젝트 | 코딩 과정에서 AI를 활용한 비중 | 사용 방식 |
+| --- | --- | --- |
+| 네 발자국 | 약 40~50% | 코드 초안·문제 해결 제안 활용 후 Unity에서 수정·통합·실행 확인 |
+| 필연과 우연 | 약 20~30% | 날짜 전환 연출, 구현이 막힌 부분, 컴파일 오류 해결에 참고 후 직접 수정 |
+| Hey Cheese! | 코딩에는 미사용 | 시스템 구조·흐름 구상에 참고 |
+
+이 비중은 프로젝트 **기여도**나 AI가 작성한 **코드 줄 수**가 아닙니다. 당시 코딩 과정에서 AI의 도움을 활용한 작업에 대한 개인 추정치입니다. [상세 활용 기록](./docs/AI_ASSISTED_DEVELOPMENT.md)
 
 ---
 
@@ -124,6 +136,13 @@
 - 제출 코드는 지원자가 직접 구현하거나 직접 수정한 기능으로 한정했습니다.
 - Scene·Prefab·데이터와 다른 Manager에 대한 의존성은 각 폴더 README에 명시했습니다.
 
+### 저장 데이터와 일시적 실행 상태
+
+- 저장 대상이었던 `RefillHeartsOrEndDay`가 중단·재개 이후 `true`로 복원되면서 일반 대화 종료에도 귀가 이벤트가 실행되는 오류를 수정했습니다. 값을 저장 변수에서 `ActionPointManager` 런타임 필드로 옮기고 초기화했습니다. [커밋](https://github.com/ollan365/Fate/commit/5fdaa5808734)
+- 대화 ID·확대 화면·잠금장치·선택한 ZoomView를 저장·복원하도록 수정하고, 비활성 자식의 `CanvasGroup` 탐색을 보완했습니다. [커밋](https://github.com/ollan365/Fate/commit/a5b8c038d388)
+- Room2 마지막 날 대화 종료 시 플래그를 해제하지 않아 반복 호출되던 문제를 `EventEndRoom2` 호출 뒤 상태 초기화로 수정했습니다. [커밋](https://github.com/ollan365/Fate/commit/4beb4876e631)
+- `ZoomView.Awake()`의 초기 비활성화가 등록을 방해하던 경로를 수정하고, `Doors`의 상태별 활성화 처리를 정리했습니다. [커밋](https://github.com/ollan365/Fate/commit/79ac17a941bb)
+
 ## 2.6 대표적인 문제 해결
 
 - 빠른 연속 클릭의 행동력 중복 차감 → 상태 기반 요청 차단
@@ -182,6 +201,16 @@
 - 일부 콘텐츠 데이터는 팀 기획 논의를 바탕으로 공동 작성했습니다.
 - 팀 저장소 전체 코드가 아니라 지원자가 직접 작성·수정한 클라이언트 시스템만 제출했습니다.
 - 원본 프로젝트에 필요한 의존성은 시스템별 README에 정리했습니다.
+
+### 화면 상태·표시 데이터 수정
+
+- 씬 전환 중 Fade/Blink Coroutine과 `CanvasGroup` 상태가 남는 문제를 `sceneLoaded` 시점의 중단·초기화로 수정했습니다. [커밋](https://github.com/zen0113/FourFootsteps/commit/d03701bc51f6)
+- 기억 퍼즐의 CSV 원문과 화면 표시용 텍스트를 분리해 현재 플레이어·고양이 이름으로 치환하도록 변경했습니다. [커밋](https://github.com/zen0113/FourFootsteps/commit/d765f63f403f)
+- 대사 빠른 출력 후 타자 속도가 정상 복원되지 않는 문제를 기본·빠른 속도 상수 분리로 수정했습니다. [커밋](https://github.com/zen0113/FourFootsteps/commit/3f386c75417b)
+
+### 별도 연구용 로그 수집 브랜치
+
+정식 출시용 `main`에 병합하지 않은 [`event-log-tracking` 브랜치](https://github.com/zen0113/FourFootsteps/tree/event-log-tracking)에서 연구용 로그를 구현했습니다. 회차별 `runId`, `eventId`, 실패 로그 대기열·재전송, 엔딩과 책임지수 수집을 다뤘습니다. [대표 커밋](https://github.com/zen0113/FourFootsteps/commit/ffd6d1ecc22c) · [상세 기술 문서](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/LogSystem/README.md)
 
 ## 3.6 대표적인 문제 해결
 
@@ -243,9 +272,15 @@
 
 ## 4.5 협업 경계
 
-- 얼굴·표정 인식과 AR 기능은 제출 코드 범위에서 제외했습니다. TTS 최초 구현은 다른 팀원 작업이며, 위 SoundPlayer 보완과 음향 설정 연동은 지원자 커밋으로 확인됩니다.
+- 얼굴 인식 API의 최초 구현과 AR 기능은 제 담당이 아닙니다. 촬영 후 분석 호출 순서 수정 및 SoundPlayer의 TTS 오류 처리·음향 설정 연결은 제 커밋에서 확인됩니다.
 - 아트 리소스와 전체 에피소드 기획은 팀 협업 결과입니다.
 - 개인 포트폴리오 선별 코드에는 미니게임 파일을 수록했고, TTS 관련 수정 사항은 팀 원본 GitHub 커밋으로 연결했습니다.
+
+### 카메라 촬영과 표정 분석 처리 순서
+
+기존 감정 분석 API를 새로 구현한 것이 아니라, 사진 저장 완료 콜백 뒤에 표정 탐색 패널 표시와 `DetectEmotionFromFile()` 호출이 이어지도록 수정했습니다. [커밋](https://github.com/limce106/HeyCheese/commit/d9ef99c22f00) · [PR #71](https://github.com/limce106/HeyCheese/pull/71)
+
+설정창 반복 입력 후 `Time.timeScale`이 0으로 남는 문제는 설정창의 활성 상태와 버튼 입력 흐름을 점검해 수정했습니다. [PR #71](https://github.com/limce106/HeyCheese/pull/71)
 
 ## 4.6 대표적인 검증 경험
 
