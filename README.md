@@ -18,10 +18,12 @@ Unity/C# 팀 게임 두 편의 출시를 경험했습니다. 네 발자국에서
 
 | 프로젝트 | 역할 및 구현 | 자료 |
 | --- | --- | --- |
-| **네 발자국** (2025.03–2026.02) | 4인 팀 / 메인 클라이언트 프로그래머. CSV·Dictionary 기반 이벤트, Dialogue Queue, JSON 저장·복원, HTTP 로그 재전송 | [코드](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/) · [STOVE](https://store.onstove.com/games/103726) · [영상](https://youtu.be/013OU2ZJlbk) |
-| **필연과 우연** (2024.03–2026.01) | 6인 팀 / 클라이언트·시스템 프로그래머. UGUI 드롭 판정, 행동력 상태 전환, AudioSource 채널 관리 | [코드](./05_SourceCode/01_Fate_RuntimeSystems/) · [STOVE](https://store.onstove.com/ko/games/102828) · [영상](https://youtu.be/kjaH9fDRmMo) |
+| **네 발자국** (2025.03–2026.02) | 4인 팀 / 메인 클라이언트. **전체 약 45% · 개발 약 60%**. CSV 이벤트·대사 Queue, Save/Load, 연구용 로그 전송·재시도. 초기 콘셉트 기획 참여 | [코드](./05_SourceCode/02_FourFootsteps_DataDrivenSystems/) · [STOVE](https://store.onstove.com/games/103726) · [영상](https://youtu.be/013OU2ZJlbk) |
+| **필연과 우연** (2024.03–2026.01) | 6인 팀 / 클라이언트·시스템. **전체 약 20% · 개발 약 45%**. 드롭 퍼즐·상호작용, 행동력·날짜, AudioSource 채널 및 출시·전시 QA | [코드](./05_SourceCode/01_Fate_RuntimeSystems/) · [STOVE](https://store.onstove.com/ko/games/102828) · [영상](https://youtu.be/kjaH9fDRmMo) |
 | **Unity Skill Logic Prototype** (2026.07) | 개인 학습 프로젝트. 강의와 AI 코드 생성·수정 도움으로 스킬 데이터와 실행 상태, 대상 판정, 쿨타임을 구현하고 Unity에서 직접 검증 | [코드](./05_SourceCode/00_UnitySkillLogicPrototype/) · [영상](https://youtu.be/QM03HsZIwEM) |
-| **Hey Cheese!** (2025.03–07) | 4인 팀 / 미니게임 클라이언트 개발. 4종 미니게임의 터치 입력, 타이머, 완료 및 재시작 상태, UI 피드백 | [코드](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) · [영상](https://youtu.be/4RVUEoXP8Yw) |
+| **Hey Cheese!** (2025.03–07) | 4인 팀 / 미니게임 클라이언트. **전체 약 20% · 개발 약 25%**. 4종 미니게임의 터치 입력·진행·완료·재시작 및 Android 빌드 점검 | [코드](./05_SourceCode/03_HeyCheese_MinigamePrototypes/) · [영상](https://youtu.be/4RVUEoXP8Yw) |
+
+**기여도:** 전체 프로젝트 비중에는 기획·아트 등 팀 업무를 포함하고, 개발 비중은 클라이언트 개발 파트를 기준으로 합니다. 수치는 역할 분담을 바탕으로 한 추정치입니다. [담당 범위 상세](./01_Project_Contribution.md)
 
 ## 진행 중인 게임 최적화 — Guilty Escape (2026.12)
 
@@ -62,7 +64,7 @@ Unity 프로젝트에서 적용한 기본기: Dictionary 기반 데이터 조회
 | 프로젝트 | 담당 작업 | 자료 |
 | --- | --- | --- |
 | **Unity QA Companion** (2026) | 이슈·테스트 케이스·실행 기록·버그 리포트 관계 및 JSON 검증 규칙 설계. AI 코딩 도구로 웹 구현을 보조받았으며 실제 빌드 판정은 사람이 수행 | [기술 노트](./03_Technical_Notes/06_UnityQACompanion_AI_Workflow.md) · [GitHub](https://github.com/jieundino/Unity-QA-Companion) · [데모](https://unity-qa-companion.vercel.app/) |
-| **읽어볼래** (2026.11–12) | SeSAC Microsoft AI 엔지니어 과정 1차 프로젝트, 6인 팀 PM·데이터 담당. 8,731권 분석, 표준 태그 200개, 도서–태그 연결 19,286행 및 취향 선택지 30개 매핑 정리. Azure VM 디스크 30→64GiB 확장, Docker 이미지 교체와 API 연동 검증 | [기술 노트](./03_Technical_Notes/07_Readable_Service_Integration.md) · [Notion](https://rich-ulna-bb7.notion.site/AI-437db6505b7c811cb9f9c81f604ccd3f) |
+| **읽어볼래** (2026.11–12) | SeSAC 6인 팀 / PM·서비스 기획·데이터 정제·통합. **전체 약 30%**. 8,731권 분석, 표준 태그 200개, 도서–태그 연결 19,286행 및 취향 선택지 30개 매핑 정리. Azure VM 디스크 30→64GiB 확장, Docker 이미지 교체와 API 연동 검증 | [기술 노트](./03_Technical_Notes/07_Readable_Service_Integration.md) · [Notion](https://rich-ulna-bb7.notion.site/AI-437db6505b7c811cb9f9c81f604ccd3f) |
 
 읽어볼래의 추천 모델과 웹 서비스는 팀 공동 결과물입니다. 개인 기여는 데이터 정제, 정책 조율, 배포와 통합 검증이며 실시간 게임 서버 개발 경험과는 구분합니다.
 
