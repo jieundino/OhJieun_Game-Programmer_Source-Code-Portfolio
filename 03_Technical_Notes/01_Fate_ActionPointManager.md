@@ -152,3 +152,11 @@ Coroutine으로 기어, 시계, 페이지, 페이드, BGM과 후속 이벤트를
 ## 12. 게임 프로그래밍 역량
 
 요구사항을 공통 절차와 예외 규칙으로 나누고, 실제 입력 경계 조건에서 발생한 상태 불일치를 재현·수정한 경험입니다. 현재 구조의 결합도와 확장 한계를 분석해 후속 리팩터링 방향까지 제시했습니다.
+
+## 저장 상태와 일시적 실행 상태
+
+- 이어하기 시 귀가 이벤트가 잘못 실행되던 문제: `RefillHeartsOrEndDay`를 저장 변수에서 제외하고 `ActionPointManager`의 런타임 필드로 관리하도록 수정. [커밋](https://github.com/ollan365/Fate/commit/5fdaa5808734)
+- Room2 마지막 날 대화가 반복되는 문제: 종료 이벤트 호출 후 플래그 초기화. [커밋](https://github.com/ollan365/Fate/commit/4beb4876e631)
+- 불러오기 이후 대사·확대 화면·잠금장치 상태가 맞지 않는 문제: 관련 상태와 CanvasGroup 복원 경로 보완. [커밋](https://github.com/ollan365/Fate/commit/a5b8c038d388)
+- ZoomView 등록 누락: 초기 비활성화와 오브젝트 등록 순서 보완. [커밋](https://github.com/ollan365/Fate/commit/79ac17a941bb)
+
